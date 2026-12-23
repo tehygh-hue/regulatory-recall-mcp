@@ -18,6 +18,8 @@ For persistent "only new" state across runs, scheduled alerts, batch scanning an
 - Runtime: Node.js ≥ 18
 - License: MIT
 
+[![Indexed on TensorBlock MCP Index](https://mcp-index.tensorblock.co/v1/servers/github-tehygh-hue-regulatory-recall-mcp-39f52c12/badge.svg)](https://www.tensorblock.co/mcp/servers/github-tehygh-hue-regulatory-recall-mcp-39f52c12)
+
 [![regulatory-recall-mcp MCP server](https://glama.ai/mcp/servers/tehygh-hue/regulatory-recall-mcp/badges/score.svg)](https://glama.ai/mcp/servers/tehygh-hue/regulatory-recall-mcp)
 
 ---
