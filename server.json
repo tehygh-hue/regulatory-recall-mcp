@@ -1,0 +1,20 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-10-17/server.schema.json",
+  "name": "io.github.tehygh-hue/regulatory-recall-mcp",
+  "description": "Search Federal Register documents and FDA, CPSC and NHTSA recalls via keyless official APIs.",
+  "version": "1.0.0",
+  "repository": {
+    "url": "https://github.com/tehygh-hue/regulatory-recall-mcp",
+    "source": "github"
+  },
+  "packages": [
+    {
+      "registryType": "npm",
+      "identifier": "@tehygh/regulatory-recall-mcp",
+      "version": "1.0.0",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

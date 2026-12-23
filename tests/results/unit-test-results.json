@@ -1,0 +1,56 @@
+{
+  "finished_at": "2026-12-23T05:34:40.285Z",
+  "total": 12,
+  "passed": 12,
+  "failed": 0,
+  "results": [
+    {
+      "name": "rg.isoFromAny normalizes YYYYMMDD, ISO datetimes and null",
+      "ok": true
+    },
+    {
+      "name": "rg.compactYmd strips dashes",
+      "ok": true
+    },
+    {
+      "name": "rg.escapeLucene escapes quotes and backslashes",
+      "ok": true
+    },
+    {
+      "name": "rg.fdaClassSeverity maps FDA classes",
+      "ok": true
+    },
+    {
+      "name": "rg.cpscHeuristicSeverity labels the basis",
+      "ok": true
+    },
+    {
+      "name": "rg.normalizeFdaRecall normalizes an openFDA record",
+      "ok": true
+    },
+    {
+      "name": "rg.normalizeCpscRecall normalizes a CPSC record",
+      "ok": true
+    },
+    {
+      "name": "rg.normalizeNhtsaRecall flags 'do not drive' recalls as high",
+      "ok": true
+    },
+    {
+      "name": "rg.normalizeFrDoc flattens agencies and CFR references",
+      "ok": true
+    },
+    {
+      "name": "rg.classifySignals detects delay/correction/withdrawal wording",
+      "ok": true
+    },
+    {
+      "name": "rg.compareDateChange labels moved deadlines",
+      "ok": true
+    },
+    {
+      "name": "rg.analyzeFrChanges groups by RIN and flags a delayed effective date",
+      "ok": true
+    }
+  ]
+}

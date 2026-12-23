@@ -1,0 +1,13 @@
+# Smithery configuration — https://smithery.ai/docs/build/project-config
+# No configuration is required: every data source is a keyless official API.
+startCommand:
+  type: stdio
+  configSchema:
+    type: object
+    properties: {}
+    additionalProperties: false
+  commandFunction: |-
+    (config) => ({
+      command: 'npx',
+      args: ['-y', '@tehygh/regulatory-recall-mcp'],
+    })
