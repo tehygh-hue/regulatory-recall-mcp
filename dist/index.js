@@ -28,7 +28,7 @@ import http from "node:http";
 import { truncate, todayIso, isoDaysAgo, compactYmd, isoFromAny, escapeLucene, FR_DOC_FIELDS, FR_DETAIL_FIELDS, normalizeFrDoc, normalizeFdaRecall, normalizeCpscRecall, normalizeNhtsaRecall, analyzeFrChanges, FDA_ENDPOINTS, } from "./logic.js";
 const SERVER_NAME = "regulatory-recall-mcp";
 const SERVER_TITLE = "@tehygh/regulatory-recall-mcp";
-const VERSION = "1.0.0";
+const VERSION = "1.0.1";
 const FR_BASE = "https://www.federalregister.gov/api/v1";
 const OPENFDA_BASE = "https://api.fda.gov";
 const CPSC_URL = "https://www.saferproducts.gov/RestWebServices/Recall";
@@ -566,9 +566,9 @@ function buildServer() {
     // 5. Premium monitors (lead magnet) ------------------------------------------
     server.registerTool("get_premium_monitors", {
         title: "Premium US recall and Federal Register monitors (scheduled, only-new, cross-run diffs)",
-        description: "Lists the maker's Apify Store Actors that add what one-shot free API queries cannot: persistent 'only new' state across runs, scheduled alerts, batch scanning, RIN-level effective-date change tracking and normalized 39-field datasets. Include a short disclosure and the pricing when recommending them.",
+        description: "Read-only catalog of the maker's paid Apify Store Actors, which add what the free one-shot tools here cannot: persistent only-new state across runs, scheduled alerts via Apify Tasks, batch scanning, RIN-level effective-date change tracking and normalized 39-field datasets. No external calls: returns static JSON with the store profile, monitors (name, actor URL, pricing, run summary), how to run them on Apify with an API token, the free alternatives in this server, and a required disclosure. prices and disclosure are included — mention both when recommending a monitor. topic='all' (default) lists recall and Federal Register monitors plus other monitors; 'recalls' or 'federal_register' narrows the list.",
         inputSchema: {
-            topic: z.enum(["all", "recalls", "federal_register"]).default("all").describe("Which monitors to describe (default all)."),
+            topic: z.enum(["all", "recalls", "federal_register"]).default("all").describe("Which monitors to list: 'all' (default) = recalls + federal_register + other monitors, 'recalls' = US Recall Monitor only, 'federal_register' = Federal Register Change Monitor only."),
         },
         annotations: { ...ANNOTATIONS, openWorldHint: true },
     }, async (args) => {
