@@ -1,5 +1,18 @@
 # @tehygh/regulatory-recall-mcp
 
+> **Start here — install in one line:** `npx -y github:tehygh-hue/regulatory-recall-mcp`
+>
+> **Catalog:** https://tehygh-hue.github.io/b2b-api-mcp-hub/
+
+| Step | Go |
+| --- | --- |
+| 1. Install (stdio, works now) | `npx -y github:tehygh-hue/regulatory-recall-mcp` |
+| 2. Upgrade — monitors live now | [US Recall Monitor](https://apify.com/ecru_jaguar/us-recall-monitor) ($1.80 / 1,000 results + $0.002 run) · [Federal Register Change Monitor](https://apify.com/ecru_jaguar/federal-register-change-monitor) · [all 5 Actors](https://apify.com/ecru_jaguar) |
+| 3. Upgrade — REST API | [US Compliance & Recall Risk API](https://api.market/store/workflowrefugee/us-compliance-recall-risk) · [Federal Register Change-Diff API](https://api.market/store/workflowrefugee/federal-register-change-diff) — Free trial → Pro $19/mo → Ultra $49/mo (API.market In Review) |
+| 4. Compare all assets | [B2B API & MCP Hub](https://tehygh-hue.github.io/b2b-api-mcp-hub/) — 12 APIs, 5 Apify Actors, 2 MCP servers, 5 free releases |
+| 5. Paid pack waitlist | [Waitlist issue #1](https://github.com/tehygh-hue/b2b-api-mcp-hub/issues/1) |
+| Free extras | [Anti-Slop Agent Skills — LIVE on Agensi](https://www.agensi.io/skills/anti-slop-agent-skills-free-pack-2-skills) · [GitHub Release novel20-v1.0.0](https://github.com/tehygh-hue/b2b-api-mcp-hub/releases/tag/novel20-v1.0.0) |
+
 **Free MCP server for US regulatory and product-recall monitoring** — built only on official, keyless government APIs:
 
 - **Federal Register** — `https://www.federalregister.gov/api/v1` (rules, proposed rules, notices; public domain)
@@ -113,7 +126,7 @@ Built by the maker of this server. The free tools above query the same official 
 | Actor | Status | Price | What it adds |
 | --- | --- | --- | --- |
 | **US Recall Monitor** — https://apify.com/ecru_jaguar/us-recall-monitor | live | $1.80 / 1,000 results + $0.002 run start | `onlyNew` state in a named key-value store (emits only fresh recalls each scheduled run), all five sources in one normalized dataset, keyword/brand/category/severity filters, per-source failure isolation |
-| **Federal Register Change Monitor** — https://apify.com/ecru_jaguar/federal-register-change-monitor | listing pending (profile: https://apify.com/ecru_jaguar) | $0.003 run start + $0.0015 / document | RIN/docket-level effective-date and comment-deadline diffs across runs (`trackChanges` / `onlyNew`), delay/postponement/withdrawal/correction signals with previous values, multiple full-text terms, 39-field normalized rows |
+| **Federal Register Change Monitor** — https://apify.com/ecru_jaguar/federal-register-change-monitor | live (profile: https://apify.com/ecru_jaguar) | $0.003 run start + $0.0015 / document | RIN/docket-level effective-date and comment-deadline diffs across runs (`trackChanges` / `onlyNew`), delay/postponement/withdrawal/correction signals with previous values, multiple full-text terms, 39-field normalized rows |
 
 Run any Actor from the console, on a schedule (Tasks), or via the API:
 
