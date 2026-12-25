@@ -8,7 +8,7 @@
 | --- | --- |
 | 1. Install (stdio, works now) | `npx -y github:tehygh-hue/regulatory-recall-mcp` |
 | 2. Upgrade — monitors live now | [US Recall Monitor](https://apify.com/ecru_jaguar/us-recall-monitor) ($1.80 / 1,000 results + $0.002 run) · [Federal Register Change Monitor](https://apify.com/ecru_jaguar/federal-register-change-monitor) · [all 5 Actors](https://apify.com/ecru_jaguar) |
-| 3. Upgrade — REST API | [US Compliance & Recall Risk API](https://api.market/store/workflowrefugee/us-compliance-recall-risk) · [Federal Register Change-Diff API](https://api.market/store/workflowrefugee/federal-register-change-diff) — Free trial → Pro $19/mo → Ultra $49/mo (API.market In Review) |
+| 3. Upgrade — REST API | [US Compliance & Recall Risk API](https://us-compliance-recall-risk-api.onrender.com) · [Federal Register Change-Diff API](https://federal-register-change-diff-api.onrender.com) — live on Render; API.market listings: [US Compliance & Recall Risk](https://api.market/store/workflowrefugee/us-compliance-recall-risk) · [Federal Register Change-Diff](https://api.market/store/workflowrefugee/federal-register-change-diff), in review (not yet purchasable) — Free trial → Pro $19/mo → Ultra $49/mo |
 | 4. Compare all assets | [B2B API & MCP Hub](https://tehygh-hue.github.io/b2b-api-mcp-hub/) — 12 APIs, 5 Apify Actors, 2 MCP servers, 5 free releases |
 | 5. Paid pack waitlist | [Waitlist issue #1](https://github.com/tehygh-hue/b2b-api-mcp-hub/issues/1) |
 | Free extras | [Anti-Slop Agent Skills — LIVE on Agensi](https://www.agensi.io/skills/anti-slop-agent-skills-free-pack-2-skills) · [GitHub Release novel20-v1.0.0](https://github.com/tehygh-hue/b2b-api-mcp-hub/releases/tag/novel20-v1.0.0) |
@@ -22,7 +22,7 @@
 
 AI agents (Claude Desktop, Cursor, Cline, Windsurf, VS Code, Smithery, Glama) can search Federal Register documents, pull effective dates and comment deadlines, spot delay/correction/withdrawal signals, and search US recalls across five feeds in one tool call — **without any API key or account**.
 
-For persistent "only new" state across runs, scheduled alerts, batch scanning and RIN-level change tracking across runs, the server points to the maker's paid **Apify Store Actors** (`us-recall-monitor` is live; `federal-register-change-monitor` listing is pending) — see [Premium monitors](#premium-monitors-disclosure).
+For persistent "only new" state across runs, scheduled alerts, batch scanning and RIN-level change tracking across runs, the server points to the maker's paid **Apify Store Actors** (`us-recall-monitor` and `federal-register-change-monitor` are both live) — see [Premium monitors](#premium-monitors-disclosure).
 
 > Independent tool. Not affiliated with the FDA, CPSC, NHTSA or any US government agency. Informational only — not legal advice.
 
@@ -126,7 +126,7 @@ Built by the maker of this server. The free tools above query the same official 
 | Actor | Status | Price | What it adds |
 | --- | --- | --- | --- |
 | **US Recall Monitor** — https://apify.com/ecru_jaguar/us-recall-monitor | live | $1.80 / 1,000 results + $0.002 run start | `onlyNew` state in a named key-value store (emits only fresh recalls each scheduled run), all five sources in one normalized dataset, keyword/brand/category/severity filters, per-source failure isolation |
-| **Federal Register Change Monitor** — https://apify.com/ecru_jaguar/federal-register-change-monitor | live (profile: https://apify.com/ecru_jaguar) | $0.003 run start + $0.0015 / document | RIN/docket-level effective-date and comment-deadline diffs across runs (`trackChanges` / `onlyNew`), delay/postponement/withdrawal/correction signals with previous values, multiple full-text terms, 39-field normalized rows |
+| **Federal Register Change Monitor** — https://apify.com/ecru_jaguar/federal-register-change-monitor | live | $0.003 run start + $0.0015 / document | RIN/docket-level effective-date and comment-deadline diffs across runs (`trackChanges` / `onlyNew`), delay/postponement/withdrawal/correction signals with previous values, multiple full-text terms, 39-field normalized rows |
 
 Run any Actor from the console, on a schedule (Tasks), or via the API:
 
@@ -167,17 +167,17 @@ npx -y github:tehygh-hue/regulatory-recall-mcp
 
 The `dist/` build is committed, so the GitHub install runs without a build step.
 
-### Test results (re-verified 2026-12-23, KST)
+### Test results (re-verified 2026-12-25, v1.0.2)
 
-`tests/results/smoke-test-results.json` — **13/13** checks passed for this server (stdio 10 + HTTP 3) within a 24/24 two-server pack run; `tests/results/unit-test-results.json` — **12/12** (within a 19/19 pack run).
+`tests/results/smoke-test-results.json` — **13/13** checks passed for this server (stdio 10 + HTTP 3); `tests/results/unit-test-results.json` — **12/12**.
 
 - stdio: initialize → `tools/list` (5 tools) → live `tools/call` for all 5 tools:
-  - `search_federal_register_documents` (39 matches, 3 returned, first `2026-25945`)
-  - `get_federal_register_document` (`2026-25945`, type Notice)
-  - `track_federal_register_changes` (42 documents scanned, 2 change rows)
-  - `search_us_recalls` — FDA food (3), CPSC (2), NHTSA (1: campaign `26V837000`), all 5 sources in 7 days: `{"fda_food":2,"fda_drug":2,"fda_device":2,"cpsc":2,"nhtsa":2}`, 0 source errors
-  - `get_premium_monitors`
-- Streamable HTTP: `GET /health`, initialize + tools/list + tools/call.
+  - `search_federal_register_documents` (40 matches, 3 returned, first `2026-26205`)
+  - `get_federal_register_document` (`2026-26205`, type Rule, effective `2027-01-22`)
+  - `track_federal_register_changes` (41 documents scanned, 2 change rows)
+  - `search_us_recalls` — FDA food (3), CPSC (2), NHTSA (1: campaign `26V837000`), all 5 sources in 7 days: `{"fda_food":0,"fda_drug":0,"fda_device":0,"cpsc":0,"nhtsa":2}`, 0 source errors
+  - `get_premium_monitors` — both monitors `live`, `catalog`, `rest_apis` (`api_market_status: in_review`)
+- Streamable HTTP: `GET /health` (v1.0.2), initialize + tools/list + tools/call.
 - Unit: 12/12 assertions passed (normalizers, severity heuristics, FR change analysis).
 
 ---

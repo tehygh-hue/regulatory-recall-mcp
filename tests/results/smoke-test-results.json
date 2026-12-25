@@ -1,12 +1,12 @@
 {
   "server": "@tehygh/regulatory-recall-mcp",
-  "started_at": "2026-12-23T05:34:40.496Z",
-  "node_version": "v22.12.0",
+  "started_at": "2026-12-25T14:03:07.770Z",
+  "node_version": "v24.24.0",
   "servers": {
     "regulatory-recall-mcp/stdio": {
       "serverInfo": {
         "name": "@tehygh/regulatory-recall-mcp",
-        "version": "1.0.0"
+        "version": "1.0.2"
       },
       "tools": [
         "search_federal_register_documents",
@@ -19,7 +19,7 @@
         {
           "check": "initialize handshake",
           "ok": true,
-          "detail": "@tehygh/regulatory-recall-mcp@1.0.0"
+          "detail": "@tehygh/regulatory-recall-mcp@1.0.2"
         },
         {
           "check": "tools/list returns 5 tools",
@@ -29,49 +29,49 @@
         {
           "check": "tools/call search_federal_register_documents (live federalregister.gov)",
           "ok": true,
-          "detail": "count=39, returned=3, first=2026-25945, 309ms"
+          "detail": "count=40, returned=3, first=2026-26205, 338ms"
         },
         {
           "check": "tools/call get_federal_register_document (live)",
           "ok": true,
-          "detail": "doc=2026-25945, type=Notice, effective_on=null"
+          "detail": "doc=2026-26205, type=Rule, effective_on=2027-01-22"
         },
         {
           "check": "tools/call track_federal_register_changes (live)",
           "ok": true,
-          "detail": "scanned=40, families=40, changes=2, 133ms"
+          "detail": "scanned=41, families=41, changes=2, 133ms"
         },
         {
           "check": "tools/call search_us_recalls [fda_food] (live openFDA)",
           "ok": true,
-          "detail": "returned=3, total=3, first=H-0264-2027, 112ms"
+          "detail": "returned=3, total=3, first=H-0264-2027, 94ms"
         },
         {
           "check": "tools/call search_us_recalls [cpsc] (live SaferProducts)",
           "ok": true,
-          "detail": "returned=2, first=27137, 482ms"
+          "detail": "returned=2, first=27137, 64ms"
         },
         {
           "check": "tools/call search_us_recalls [nhtsa] (live NHTSA)",
           "ok": true,
-          "detail": "returned=1, first=26V837000, 3252ms"
+          "detail": "returned=1, first=26V837000, 39799ms"
         },
         {
           "check": "tools/call search_us_recalls [all sources, 7d] (live)",
           "ok": true,
-          "detail": "sources={\"fda_food\":2,\"fda_drug\":2,\"fda_device\":2,\"cpsc\":2,\"nhtsa\":2}, errors=0, 3325ms"
+          "detail": "sources={\"fda_food\":0,\"fda_drug\":0,\"fda_device\":0,\"cpsc\":0,\"nhtsa\":2}, errors=0, 2525ms"
         },
         {
           "check": "tools/call get_premium_monitors",
           "ok": true,
-          "detail": "live=live, fr=listing_pending (see store_profile)"
+          "detail": "live=live, fr=live, catalog=https://tehygh-hue.github.io/b2b-api-mcp-hub/, rest_api_status=in_review"
         }
       ]
     },
     "regulatory-recall-mcp/http": {
       "serverInfo": {
         "name": "@tehygh/regulatory-recall-mcp",
-        "version": "1.0.0"
+        "version": "1.0.2"
       },
       "tools": [
         "search_federal_register_documents",
@@ -84,7 +84,7 @@
         {
           "check": "GET /health",
           "ok": true,
-          "detail": "{\"status\":\"ok\",\"server\":\"@tehygh/regulatory-recall-mcp\",\"version\":\"1.0.0\",\"transport\":\"streamable-http\"}"
+          "detail": "{\"status\":\"ok\",\"server\":\"@tehygh/regulatory-recall-mcp\",\"version\":\"1.0.2\",\"transport\":\"streamable-http\"}"
         },
         {
           "check": "initialize + tools/list over Streamable HTTP",
@@ -94,7 +94,7 @@
         {
           "check": "tools/call over Streamable HTTP",
           "ok": true,
-          "detail": "store=https://apify.com/ecru_jaguar"
+          "detail": "store=https://apify.com/ecru_jaguar, fr=live"
         }
       ]
     }
@@ -104,6 +104,6 @@
     "passed": 13,
     "failed": 0
   },
-  "finished_at": "2026-12-23T05:34:49.016Z",
+  "finished_at": "2026-12-25T14:03:51.696Z",
   "suite_errors": []
 }

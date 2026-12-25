@@ -218,11 +218,21 @@ async function testStdio() {
     // 8. lead magnet tool
     const prem = await toolCall(client, "get_premium_monitors", {});
     const pJson = parseToolJson(prem);
+    const premText = JSON.stringify(pJson);
     record(
       key,
       "tools/call get_premium_monitors",
-      prem.isError !== true && pJson.us_recall_monitor?.url === "https://apify.com/ecru_jaguar/us-recall-monitor" && !!pJson.federal_register_change_monitor?.url,
-      `live=${pJson.us_recall_monitor?.status}, fr=${pJson.federal_register_change_monitor?.status}`
+      prem.isError !== true &&
+        pJson.us_recall_monitor?.url === "https://apify.com/ecru_jaguar/us-recall-monitor" &&
+        pJson.us_recall_monitor?.status === "live" &&
+        pJson.federal_register_change_monitor?.url === "https://apify.com/ecru_jaguar/federal-register-change-monitor" &&
+        pJson.federal_register_change_monitor?.status === "live" &&
+        !premText.includes("listing_pending") &&
+        pJson.catalog === "https://tehygh-hue.github.io/b2b-api-mcp-hub/" &&
+        pJson.rest_apis?.api_market_status === "in_review" &&
+        Array.isArray(pJson.rest_apis?.items) &&
+        pJson.rest_apis.items.length === 2,
+      `live=${pJson.us_recall_monitor?.status}, fr=${pJson.federal_register_change_monitor?.status}, catalog=${pJson.catalog ?? "none"}, rest_api_status=${pJson.rest_apis?.api_market_status ?? "none"}`
     );
   });
 }
@@ -239,7 +249,15 @@ async function testHttp() {
     record(key, "initialize + tools/list over Streamable HTTP", tools.tools.length === 5, tools.tools.map((t) => t.name).join(", "));
     const prem = await toolCall(client, "get_premium_monitors", {});
     const pJson = parseToolJson(prem);
-    record(key, "tools/call over Streamable HTTP", prem.isError !== true && !!pJson.store_profile, `store=${pJson.store_profile}`);
+    record(
+      key,
+      "tools/call over Streamable HTTP",
+      prem.isError !== true &&
+        !!pJson.store_profile &&
+        pJson.federal_register_change_monitor?.status === "live" &&
+        pJson.catalog === "https://tehygh-hue.github.io/b2b-api-mcp-hub/",
+      `store=${pJson.store_profile}, fr=${pJson.federal_register_change_monitor?.status}`
+    );
   });
 }
 

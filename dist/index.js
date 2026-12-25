@@ -28,7 +28,7 @@ import http from "node:http";
 import { truncate, todayIso, isoDaysAgo, compactYmd, isoFromAny, escapeLucene, FR_DOC_FIELDS, FR_DETAIL_FIELDS, normalizeFrDoc, normalizeFdaRecall, normalizeCpscRecall, normalizeNhtsaRecall, analyzeFrChanges, FDA_ENDPOINTS, } from "./logic.js";
 const SERVER_NAME = "regulatory-recall-mcp";
 const SERVER_TITLE = "@tehygh/regulatory-recall-mcp";
-const VERSION = "1.0.1";
+const VERSION = "1.0.2";
 const FR_BASE = "https://www.federalregister.gov/api/v1";
 const OPENFDA_BASE = "https://api.fda.gov";
 const CPSC_URL = "https://www.saferproducts.gov/RestWebServices/Recall";
@@ -36,6 +36,25 @@ const NHTSA_URL = "https://api.nhtsa.gov/recalls";
 const USER_AGENT = `${SERVER_TITLE}/${VERSION} (+https://apify.com/ecru_jaguar)`;
 const PREMIUM = {
     store_profile: "https://apify.com/ecru_jaguar",
+    catalog: "https://tehygh-hue.github.io/b2b-api-mcp-hub/",
+    rest_apis: {
+        status: "live on Render (all 12 family APIs) · API.market listings: in_review (not yet purchasable)",
+        api_market_status: "in_review",
+        items: [
+            {
+                name: "US Compliance & Recall Risk API",
+                url: "https://us-compliance-recall-risk-api.onrender.com",
+                api_market: "https://api.market/store/workflowrefugee/us-compliance-recall-risk",
+                note: "Same FDA, CPSC and NHTSA recall data as search_us_recalls, as a hosted REST API.",
+            },
+            {
+                name: "Federal Register Change-Diff Decision API",
+                url: "https://federal-register-change-diff-api.onrender.com",
+                api_market: "https://api.market/store/workflowrefugee/federal-register-change-diff",
+                note: "Same Federal Register data as the Federal Register tools here, as a hosted REST API.",
+            },
+        ],
+    },
     us_recall_monitor: {
         name: "US Recall Monitor — FDA (openFDA) + CPSC + NHTSA Unified Recall Feed",
         url: "https://apify.com/ecru_jaguar/us-recall-monitor",
@@ -52,7 +71,7 @@ const PREMIUM = {
     federal_register_change_monitor: {
         name: "Federal Register Change Monitor — Effective-Date Diffs, Comment Deadlines & Delay/Correction Alerts",
         url: "https://apify.com/ecru_jaguar/federal-register-change-monitor",
-        status: "listing_pending (see store_profile)",
+        status: "live",
         pricing: "$0.003 run start + $0.0015 per document",
         adds_over_free_tools: [
             "RIN / docket-level tracking of effective dates and comment deadlines across runs (trackChanges / onlyNew state)",
@@ -566,7 +585,7 @@ function buildServer() {
     // 5. Premium monitors (lead magnet) ------------------------------------------
     server.registerTool("get_premium_monitors", {
         title: "Premium US recall and Federal Register monitors (scheduled, only-new, cross-run diffs)",
-        description: "Read-only catalog of the maker's paid Apify Store Actors, which add what the free one-shot tools here cannot: persistent only-new state across runs, scheduled alerts via Apify Tasks, batch scanning, RIN-level effective-date change tracking and normalized 39-field datasets. No external calls: returns static JSON with the store profile, monitors (name, actor URL, pricing, run summary), how to run them on Apify with an API token, the free alternatives in this server, and a required disclosure. prices and disclosure are included — mention both when recommending a monitor. topic='all' (default) lists recall and Federal Register monitors plus other monitors; 'recalls' or 'federal_register' narrows the list.",
+        description: "Read-only catalog of the maker's paid Apify Store Actors (both live), which add what the free one-shot tools here cannot: persistent only-new state across runs, scheduled alerts via Apify Tasks, batch scanning, RIN-level effective-date change tracking and normalized 39-field datasets. No external calls: returns static JSON with the store profile, monitors (name, actor URL, status, pricing, run summary), how to run them on Apify with an API token, the hosted REST API alternatives (live on Render; API.market listings in review), the hub catalog link, the free alternatives in this server, and a required disclosure. prices and disclosure are included — mention both when recommending a monitor. topic='all' (default) lists recall and Federal Register monitors plus other monitors; 'recalls' or 'federal_register' narrows the list.",
         inputSchema: {
             topic: z.enum(["all", "recalls", "federal_register"]).default("all").describe("Which monitors to list: 'all' (default) = recalls + federal_register + other monitors, 'recalls' = US Recall Monitor only, 'federal_register' = Federal Register Change Monitor only."),
         },
@@ -575,6 +594,8 @@ function buildServer() {
         const out = {
             fetched_at: new Date().toISOString(),
             store_profile: PREMIUM.store_profile,
+            catalog: PREMIUM.catalog,
+            rest_apis: PREMIUM.rest_apis,
             disclosure: PREMIUM.disclosure,
             how_to_run_on_apify: "Apify Actors run from the console, on a schedule (Tasks), or via the Apify API: POST https://api.apify.com/v2/acts/<actor-id>/run-sync-get-dataset-items?token=APIFY_TOKEN. Every run returns dataset items in JSON/CSV.",
             free_alternative: "search_us_recalls, search_federal_register_documents, get_federal_register_document and track_federal_register_changes in this MCP server query the same official APIs for free, one call at a time.",
