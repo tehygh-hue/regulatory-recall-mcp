@@ -1,17 +1,77 @@
 # @tehygh/regulatory-recall-mcp
 
-> **Start here — install in one line:** `npx -y github:tehygh-hue/regulatory-recall-mcp`
->
-> **Catalog:** https://tehygh-hue.github.io/b2b-api-mcp-hub/
+[![Glama · one-click hosted](https://img.shields.io/badge/Glama-Deploy%20Server%20%C2%B7%20hosted-3ddc97?style=for-the-badge)](https://glama.ai/mcp/servers/tehygh-hue/regulatory-recall-mcp) [![MCP · 5 tools](https://img.shields.io/badge/MCP-5%20tools-5b9dff?style=for-the-badge)](https://glama.ai/mcp/servers/tehygh-hue/regulatory-recall-mcp)
 
-| Step | Go |
-| --- | --- |
-| 1. Install (stdio, works now) | `npx -y github:tehygh-hue/regulatory-recall-mcp` |
-| 2. Upgrade — monitors live now | [US Recall Monitor](https://apify.com/ecru_jaguar/us-recall-monitor) ($1.80 / 1,000 results + $0.002 run) · [Federal Register Change Monitor](https://apify.com/ecru_jaguar/federal-register-change-monitor) · [all 5 Actors](https://apify.com/ecru_jaguar) |
-| 3. Upgrade — REST API | [US Compliance & Recall Risk API](https://us-compliance-recall-risk-api.onrender.com) · [Federal Register Change-Diff API](https://federal-register-change-diff-api.onrender.com) — live on Render; API.market listings: [US Compliance & Recall Risk](https://api.market/store/workflowrefugee/us-compliance-recall-risk) · [Federal Register Change-Diff](https://api.market/store/workflowrefugee/federal-register-change-diff), in review (not yet purchasable) — Free trial → Pro $19/mo → Ultra $49/mo |
-| 4. Compare all assets | [B2B API & MCP Hub](https://tehygh-hue.github.io/b2b-api-mcp-hub/) — 12 APIs, 5 Apify Actors, 2 MCP servers, 5 free releases |
-| 5. Paid pack waitlist | [Waitlist issue #1](https://github.com/tehygh-hue/b2b-api-mcp-hub/issues/1) |
-| Free extras | [Anti-Slop Agent Skills — LIVE on Agensi](https://www.agensi.io/skills/anti-slop-agent-skills-free-pack-2-skills) · [GitHub Release novel20-v1.0.0](https://github.com/tehygh-hue/b2b-api-mcp-hub/releases/tag/novel20-v1.0.0) |
+**▶ Hosted, one click — no install:** open **[Glama → regulatory-recall-mcp → Deploy Server](https://glama.ai/mcp/servers/tehygh-hue/regulatory-recall-mcp)** and type `@regulatory-recall-mcp …` in the chat.
+**💻 Local, one line:** `npx -y github:tehygh-hue/regulatory-recall-mcp`  ·  **🟢 Live paid API (same compliance family):** [OFAC Sanctions Screening API on API.market](https://api.market/store/workflowrefugee/ofac-sanctions-screening)  ·  **Catalog:** [B2B API & MCP Hub](https://tehygh-hue.github.io/b2b-api-mcp-hub/)
+
+## 1 · Copy-paste setup — Claude Desktop / Cursor / VS Code
+
+**Claude Desktop** (`claude_desktop_config.json`) and **Cursor** (`~/.cursor/mcp.json`) — same block:
+
+```json
+{
+  "mcpServers": {
+    "regulatory-recall": {
+      "command": "npx",
+      "args": ["-y", "github:tehygh-hue/regulatory-recall-mcp"]
+    }
+  }
+}
+```
+
+**VS Code** (`.vscode/mcp.json`):
+
+```json
+{
+  "servers": {
+    "regulatory-recall": {
+      "type": "stdio",
+      "command": "npx",
+      "args": ["-y", "github:tehygh-hue/regulatory-recall-mcp"]
+    }
+  }
+}
+```
+
+Cline (`cline_mcp_settings.json`) and Windsurf (`mcp_config.json`) use the same `mcpServers` block. Needs Node.js ≥ 18 only — no API key, no account.
+
+## 2 · See it work — a real tool call (live, 2026-12-26 KST)
+
+Prompt: *"Search US recalls from the last 30 days that mention milk — show the FDA class and official link."* → the model calls `search_us_recalls` (`query: "milk", days: 30, limit: 2`):
+
+```json
+{
+  "window": { "since": "2026-11-25", "until": "2026-12-25", "days_back": 30 },
+  "query": "milk",
+  "counts_by_source": { "fda_food": 5, "fda_drug": 0, "fda_device": 0, "cpsc": 0, "nhtsa": 0 },
+  "total_before_limit": 5,
+  "classification_counts": { "Class II": 2 },
+  "results": [
+    {
+      "source": "fda_food",
+      "recall_id": "H-0264-2027",
+      "brand": "Joonsung Trading, Inc.",
+      "product_name": "Yakiniku Marinade Sauce ... Contains Milk and Tuna.",
+      "reason": "Undeclared Wheat. Contains statement does not declare soy.",
+      "classification": "Class II",
+      "severity": "medium",
+      "recall_date": "2026-10-27",
+      "report_date": "2026-12-16",
+      "url": "https://api.fda.gov/food/enforcement.json?search=recall_number:%22H-0264-2027%22"
+    }
+  ]
+}
+```
+
+## 3 · Go further — LIVE paid API, monitors and hosted REST
+
+- **🟢 LIVE NOW on API.market — [US Sanctions & OFAC SDN Screening API](https://api.market/store/workflowrefugee/ofac-sanctions-screening)**: fuzzy-screen people, companies, vessels, aircraft and crypto wallets against the U.S. Treasury OFAC SDN list — 0–100 match score, instant `BLOCK_AND_ESCALATE` / `MANUAL_REVIEW` / `CLEAR` decision, MCP endpoint included. **Free $0 (50 calls HARD) · Pro $19/mo · Ultra $49/mo · PAYG $0.0228/call.** First approved listing from the same 12-API compliance family (approved 2026-12-25).
+- **Apify monitors (live now):** [US Recall Monitor](https://apify.com/ecru_jaguar/us-recall-monitor) ($1.80 / 1,000 results + $0.002 run) · [Federal Register Change Monitor](https://apify.com/ecru_jaguar/federal-register-change-monitor) — persistent only-new state and schedules the free tools above do not keep.
+- **REST APIs (live on Render):** [US Compliance & Recall Risk API](https://us-compliance-recall-risk-api.onrender.com/docs) · [Federal Register Change-Diff Decision API](https://federal-register-change-diff-api.onrender.com/docs) — API.market listings still In Review (not yet purchasable; Free trial → Pro $19/mo → Ultra $49/mo when approved).
+- **More:** [B2B API & MCP Hub](https://tehygh-hue.github.io/b2b-api-mcp-hub/) · [free Anti-Slop Agent Skills on Agensi](https://www.agensi.io/skills/anti-slop-agent-skills-free-pack-2-skills) · [free releases novel20-v1.0.0](https://github.com/tehygh-hue/b2b-api-mcp-hub/releases/tag/novel20-v1.0.0) · [paid pack waitlist](https://github.com/tehygh-hue/b2b-api-mcp-hub/issues/1)
+
+---
 
 **Free MCP server for US regulatory and product-recall monitoring** — built only on official, keyless government APIs:
 
@@ -32,61 +92,6 @@ For persistent "only new" state across runs, scheduled alerts, batch scanning an
 - License: MIT
 
 [![regulatory-recall-mcp MCP server](https://glama.ai/mcp/servers/tehygh-hue/regulatory-recall-mcp/badges/score.svg)](https://glama.ai/mcp/servers/tehygh-hue/regulatory-recall-mcp)
-
----
-
-## Quick start
-
-### Claude Desktop (`claude_desktop_config.json`)
-
-```json
-{
-  "mcpServers": {
-    "regulatory-recall": {
-      "command": "npx",
-      "args": ["-y", "github:tehygh-hue/regulatory-recall-mcp"]
-    }
-  }
-}
-```
-
-### Cursor (`~/.cursor/mcp.json`), Cline (`cline_mcp_settings.json`), Windsurf (`mcp_config.json`)
-
-```json
-{
-  "mcpServers": {
-    "regulatory-recall": {
-      "command": "npx",
-      "args": ["-y", "github:tehygh-hue/regulatory-recall-mcp"]
-    }
-  }
-}
-```
-
-### VS Code (`.vscode/mcp.json`)
-
-```json
-{
-  "servers": {
-    "regulatory-recall": {
-      "type": "stdio",
-      "command": "npx",
-      "args": ["-y", "github:tehygh-hue/regulatory-recall-mcp"]
-    }
-  }
-}
-```
-
-### Streamable HTTP (hosted or local)
-
-```bash
-MCP_TRANSPORT=http PORT=3000 npx -y github:tehygh-hue/regulatory-recall-mcp
-# or: npx -y github:tehygh-hue/regulatory-recall-mcp --http
-# MCP endpoint: POST http://localhost:3000/mcp
-# health:       GET  http://localhost:3000/health
-```
-
-Stateless (no session IDs) — works behind any serverless host or tunnel. No secrets are needed.
 
 ---
 
